@@ -10,6 +10,24 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=26">
+<style>
+.vocab-ai-trigger{width:100%;text-align:left;font:inherit;font-weight:600;background:transparent;border:0;border-bottom:1px solid #dde4df;cursor:pointer}
+.vocab-ai-trigger:hover{color:#1e4931;text-decoration:underline}
+.vocab-ai-trigger:focus-visible,.vocab-ai-close:focus-visible,.vocab-copy:focus-visible{outline:3px solid #f1c232;outline-offset:2px}
+.vocab-ai-dialog{width:min(850px,94vw);max-width:94vw;max-height:90vh;border:0;border-radius:16px;padding:0;background:#fff;box-shadow:0 24px 90px #0005;overflow:auto;color:#26382f}
+.vocab-ai-dialog::backdrop{background:rgba(15,33,22,.7)}
+.vocab-ai-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid #e1e7e2;position:sticky;top:0;background:#fff;z-index:1}
+.vocab-ai-header h2{margin:0;font-size:1.3rem;color:#285c3c}
+.vocab-ai-close{font:inherit;border:1px solid #dce4de;background:#f7f8f7;border-radius:8px;padding:8px 12px;cursor:pointer}
+.vocab-ai-content{padding:22px 24px 28px}.vocab-ai-content>p{margin-top:0;line-height:1.6}
+.vocab-prompt-card{border:1px solid #dce4de;border-radius:12px;padding:18px;margin-top:17px;background:#fbfcfb}
+.vocab-prompt-card h3{margin:0 0 8px;color:#285c3c;font-size:1.08rem}
+.vocab-prompt-card p{line-height:1.55}
+.vocab-prompt-text{white-space:pre-wrap;font:inherit;font-size:.92rem;line-height:1.6;background:#fff;border:1px solid #e0e5e0;border-radius:8px;padding:15px;margin:12px 0}
+.vocab-copy{border:1px solid #cbd8ce;border-radius:8px;background:#edf3ee;color:#285c3c;padding:9px 13px;font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:600px){.vocab-ai-header,.vocab-ai-content{padding:14px}.vocab-ai-header h2{font-size:1.1rem}}
+
+</style>
 </head>
 <body>
 
@@ -56,7 +74,9 @@
 <h2>Checking for Impact</h2><ul class="impact-list"><li><strong>Compare student work:</strong> Review short responses before and after card use. Ensure that students have utilised the vocabulary substitutions on the flashcards specified for the activity.</li><li><strong>Use a one-minute exit ticket:</strong> Provide a familiar Tier 1 sentence from the lesson (for example, “The data shows a big difference”). Students select and justify a more precise alternative.</li><li><strong>Check independent transfer:</strong> In later tasks and examinations, check whether students select appropriate vocabulary without the cards or explicit prompts.</li></ul>
 </article><aside class="issue-side"><div class="sidebar-divider"></div><h2>Across the Curriculum</h2><div class="strategy-list across-curriculum-list sidebar-curriculum-list"><div class="strategy-card"><h3>English</h3></div><div class="strategy-card"><h3>HSIE</h3></div><div class="strategy-card"><h3>Mathematics</h3></div><div class="strategy-card"><h3>Science</h3></div><div class="strategy-card"><h3>Religious Education</h3></div><div class="strategy-card"><h3>Technologies</h3></div><div class="strategy-card"><h3>CAPA</h3></div><div class="strategy-card"><h3>HMS</h3></div></div>
 <div class="sidebar-divider"></div><h2>Ready-to-Use Resources</h2>
-<a class="resource-link" href="https://canvas.parra.catholic.edu.au/courses/34269/pages/vocabulary-cards-new" target="_blank" rel="noopener noreferrer">Vocabulary Cards Canvas Template ↗</a>
+<button type="button" class="resource-link vocab-ai-trigger" id="open-strategy-template" aria-haspopup="dialog">Strategy Canvas Template ↗</button>
+<a class="resource-link" href="https://canvas.parra.catholic.edu.au/courses/34760/pages/vocabulary-cards-template" target="_blank" rel="noopener noreferrer">Canvas Vocabulary Card Template ↗</a>
+<a class="resource-link" href="https://docs.google.com/document/d/1WwYoDGebokX81YgK_gSvXOeYQ7s3JKBTeFM6cNcNj0Y/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Physical Vocabulary Card Template ↗</a>
 <a class="resource-link" href="https://script.google.com/a/macros/parra.catholic.edu.au/s/AKfycbw97OLOwsXiXHCEQXBhlAwiNe3JMifkC5ObOEW_pEzPMol2KJ_PNgF9vz-9qONk5rzB/exec" target="_blank" rel="noopener noreferrer">Vocabulary Analyser ↗</a>
 <h2>Further Reading</h2>
 <a class="resource-link" href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/literacy-ks3-ks4" target="_blank" rel="noopener noreferrer">EEF: Improving Literacy in Secondary Schools ↗</a>
@@ -71,5 +91,28 @@
 
   <script src="../search-index.js?v=2"></script>
   <script src="../search.js?v=4" data-site-search></script>
+<dialog class="vocab-ai-dialog" id="strategy-template-dialog" aria-labelledby="strategy-template-title">
+  <div class="vocab-ai-header"><h2 id="strategy-template-title">Strategy Canvas Template</h2><button type="button" class="vocab-ai-close">Close ×</button></div>
+  <div class="vocab-ai-content">
+    <p>Follow these steps to insert the Vocabulary Cards template into your Canvas page.</p>
+    <ol style="padding-left:24px;line-height:1.65">
+      <li>Navigate to the Canvas page where you want to embed the strategy, click Edit and place your cursor where you want the template to appear.</li>
+      <li>Launch Design Tools using the rocket ship icon and locate <strong>Snippets</strong>.</li>
+      <li>In Snippets, select <strong>Custom Snippets 1</strong>.</li>
+      <li>Locate <strong>Vocabulary Cards</strong> and insert the template.</li>
+      <li>If you are using <strong>digital vocabulary cards</strong>, link the Canvas page containing the cards within the strategy template. If you are using <strong>physical vocabulary cards</strong>, direct students to use the printed cards during the activity.</li>
+    </ol>
+  </div>
+</dialog>
+<script>
+(() => {
+  const modal=document.getElementById('strategy-template-dialog');
+  const trigger=document.getElementById('open-strategy-template');
+  trigger.addEventListener('click',()=>modal.showModal());
+  modal.querySelector('.vocab-ai-close').addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+  modal.addEventListener('close',()=>trigger.focus());
+})();
+</script>
 </body>
 </html>
