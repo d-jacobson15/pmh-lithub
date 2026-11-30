@@ -187,6 +187,7 @@ from 0.52 to 1.22.
 
         <h2>Ready-to-Use Resources</h2>
         <div>
+          <button type="button" class="resource-link vocab-ai-trigger" id="open-strategy-template" aria-haspopup="dialog">Strategy Canvas Template ↗</button>
           <a class="resource-link" href="https://drive.google.com/drive/u/1/folders/11agq-WFLbbaTPGnVIs_8aACzNTxlf3LB" target="_blank" rel="noopener noreferrer">KLA Tiered Word Lists ↗</a>
           <button type="button" class="resource-link vocab-ai-trigger" id="open-vocab-ai">Extract Tier 2 &amp; 3 Words with AI ↗</button>
           <a class="resource-link" href="https://cpl.nswtf.org.au/wp-content/uploads/sites/2/2022/05/Guide-for-selecting-vocabulary-for-explicit-instruction-1.pdf" target="_blank" rel="noopener noreferrer">Guide for Selecting Vocabulary for Explicit Instruction ↗</a>
@@ -219,6 +220,29 @@ from 0.52 to 1.22.
 <dialog class="vocab-ai-dialog criteria-example-dialog" id="criteria-example-leg" aria-labelledby="criteria-title-leg"><div class="vocab-ai-header"><h2 id="criteria-title-leg">Year 11 Legal Studies</h2><button type="button" class="vocab-ai-close">Close ×</button></div><div class="vocab-ai-content"><img class="criteria-example-visual" src="../images/CRITERA-LEG.png" alt="Vocabulary Criteria classroom example for Year 11 Legal Studies" loading="lazy"></div></dialog>
 <dialog class="vocab-ai-dialog criteria-example-dialog" id="criteria-example-eng" aria-labelledby="criteria-title-eng"><div class="vocab-ai-header"><h2 id="criteria-title-eng">Year 12 English Advanced</h2><button type="button" class="vocab-ai-close">Close ×</button></div><div class="vocab-ai-content"><img class="criteria-example-visual" src="../images/CRITERIA-ENG.png" alt="Vocabulary Criteria classroom example for Year 12 English Advanced" loading="lazy"></div></dialog>
 <dialog class="vocab-ai-dialog criteria-example-dialog" id="criteria-example-sci" aria-labelledby="criteria-title-sci"><div class="vocab-ai-header"><h2 id="criteria-title-sci">Year 10 Science</h2><button type="button" class="vocab-ai-close">Close ×</button></div><div class="vocab-ai-content"><img class="criteria-example-visual" src="../images/CRITERIA-SCI.png" alt="Vocabulary Criteria classroom example for Year 10 Science" loading="lazy"></div></dialog>
+<dialog class="vocab-ai-dialog" id="strategy-template-dialog" aria-labelledby="strategy-template-title">
+  <div class="vocab-ai-header"><h2 id="strategy-template-title">Strategy Canvas Template</h2><button type="button" class="vocab-ai-close">Close ×</button></div>
+  <div class="vocab-ai-content">
+    <p>Follow these steps to insert the Vocabulary Criteria template into your Canvas page.</p>
+    <ol style="padding-left:24px;line-height:1.65">
+      <li>Navigate to the Canvas page where you want to embed the strategy, click Edit and place your cursor where you want the template to appear.</li>
+      <li>Launch Design Tools using the rocket ship icon and locate <strong>Snippets</strong>.</li>
+      <li>In Snippets, select <strong>Custom Snippets 1</strong>.</li>
+      <li>Locate <strong>Vocabulary Criteria</strong> and insert the template.</li>
+      <li>Edit the accordion to specify the Tier 2 and Tier 3 words you want students to include in their response.</li>
+    </ol>
+  </div>
+</dialog>
+<script>
+(() => {
+  const modal=document.getElementById('strategy-template-dialog');
+  const trigger=document.getElementById('open-strategy-template');
+  trigger.addEventListener('click',()=>modal.showModal());
+  modal.querySelector('.vocab-ai-close').addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+  modal.addEventListener('close',()=>trigger.focus());
+})();
+</script>
 <dialog class="vocab-ai-dialog" id="vocab-ai-dialog" aria-labelledby="vocab-ai-title">
   <div class="vocab-ai-header"><h2 id="vocab-ai-title">Extract Tier 2 &amp; 3 Words with AI</h2><button type="button" class="vocab-ai-close">Close ×</button></div>
   <div class="vocab-ai-content">
