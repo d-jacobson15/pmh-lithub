@@ -79,6 +79,7 @@
 <a class="resource-link" href="https://canvas.parra.catholic.edu.au/courses/34760/pages/vocabulary-cards-template" target="_blank" rel="noopener noreferrer">Canvas Vocabulary Card Template ↗</a>
 <a class="resource-link" href="https://docs.google.com/document/d/1WwYoDGebokX81YgK_gSvXOeYQ7s3JKBTeFM6cNcNj0Y/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Physical Vocabulary Card Template ↗</a>
 <a class="resource-link" href="https://script.google.com/a/macros/parra.catholic.edu.au/s/AKfycbw97OLOwsXiXHCEQXBhlAwiNe3JMifkC5ObOEW_pEzPMol2KJ_PNgF9vz-9qONk5rzB/exec" target="_blank" rel="noopener noreferrer">Vocabulary Analyser ↗</a>
+<button type="button" class="resource-link vocab-ai-trigger" id="open-vocabulary-prompt" aria-haspopup="dialog">AI Prompt for Selecting Vocabulary ↗</button>
 <h2>Further Reading</h2>
 <a class="resource-link" href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/literacy-ks3-ks4" target="_blank" rel="noopener noreferrer">EEF: Improving Literacy in Secondary Schools ↗</a>
 <a class="resource-link" href="https://ies.ed.gov/ncee/wwc/PracticeGuide/8/WhatWeDo" target="_blank" rel="noopener noreferrer">IES: Improving Adolescent Literacy ↗</a>
@@ -105,6 +106,52 @@
     </ol>
   </div>
 </dialog>
+<dialog class="vocab-ai-dialog" id="vocabulary-prompt-dialog" aria-labelledby="vocabulary-prompt-title">
+  <div class="vocab-ai-header"><h2 id="vocabulary-prompt-title">AI Prompt for Selecting Vocabulary</h2><button type="button" class="vocab-ai-close">Close ×</button></div>
+  <div class="vocab-ai-content">
+    <p>Copy the prompt into your school-approved AI tool. Add the task and de-identified samples of past student work.</p>
+    <label for="vocabulary-prompt-text"><strong>Prompt</strong></label>
+    <textarea id="vocabulary-prompt-text" readonly rows="14" style="display:block;box-sizing:border-box;width:100%;margin:8px 0 14px;padding:12px;border:1px solid #dce4de;border-radius:8px;font:inherit;line-height:1.5;resize:vertical">Help me choose vocabulary for a set of classroom Vocabulary Cards.
+
+Subject and year group: [insert]
+Topic and assessment question or task: [insert]
+De-identified responses from past students, ideally across a range of achievement levels: [paste samples]
+
+Read the responses alongside the task. Identify where students use precise vocabulary effectively and where vague, repetitive or inaccurate wording limits their explanations. Rank up to 10 words or short phrases by teaching value. Prioritise Tier 2 words that transfer across tasks and Tier 3 terms students need to explain this topic accurately. Give priority to words that address recurring gaps or help students express relationships and develop their reasoning.
+
+Present a table with the rank, word or phrase, tier, student-friendly definition, simpler wording it could replace where applicable, and a model sentence that answers part of the task. Briefly explain why each of the top three deserves priority. Label each item as observed in the samples or suggested based on a gap.</textarea>
+    <button type="button" class="vocab-ai-close vocab-copy">Copy prompt</button>
+    <span id="vocabulary-copy-status" role="status"></span>
+  </div>
+</dialog>
+<script>
+(() => {
+  const promptDialog = document.getElementById('vocabulary-prompt-dialog');
+  const promptTrigger = document.getElementById('open-vocabulary-prompt');
+  const promptText = document.getElementById('vocabulary-prompt-text');
+  const copyStatus = document.getElementById('vocabulary-copy-status');
+
+  promptTrigger.addEventListener('click', () => {
+    copyStatus.textContent = '';
+    promptDialog.showModal();
+  });
+  promptDialog.querySelector('.vocab-ai-close').addEventListener('click', () => promptDialog.close());
+  promptDialog.addEventListener('click', event => {
+    if (event.target === promptDialog) promptDialog.close();
+  });
+  promptDialog.addEventListener('close', () => promptTrigger.focus());
+  promptDialog.querySelector('.vocab-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(promptText.value);
+      copyStatus.textContent = 'Prompt copied.';
+    } catch {
+      promptText.focus();
+      promptText.select();
+      copyStatus.textContent = 'Prompt selected. Use your device’s copy command.';
+    }
+  });
+})();
+</script>
 <script>
 (() => {
   const modal=document.getElementById('strategy-template-dialog');
