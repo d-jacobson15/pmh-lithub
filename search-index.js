@@ -33,3 +33,5 @@ window.siteSearchIndex = [
   {title:"Reciprocal Reading",type:"Teaching Strategy",url:"strategies/reciprocal-reading.html",summary:"Use predicting, clarifying, questioning and summarising collaboratively.",tags:["Collaborative activity","Discussion","Metacognition","Guided practice"]},
   {title:"Knowledge Building",type:"Teaching Strategy",url:"strategies/knowledge-building.html",summary:"Build relevant background knowledge to support comprehension of complex texts.",tags:["Pre-learning","Explicit instruction","Discussion"]}
 ];
+// Retain the full catalogue for future releases; only published pages appear in site search.
+window.siteSearchIndex = window.siteSearchIndex.filter(item => ["issues/tier-2-3-vocabulary.html","strategies/whole-school-vocabulary-tiers.html","strategies/word-protocols.html","strategies/directive-decoder.html","strategies/vocabulary-criteria.html","strategies/visible-vocab.html","strategies/vocabulary-cards.html","strategies/set-plays.html"].includes(item.url));
