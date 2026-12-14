@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=25">
   <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    .issue-node.inactive-priority{cursor:default;pointer-events:none}
+  </style>
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -163,14 +166,23 @@
 
     literacyIssues.forEach(issue => {
       const g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', `issue-node ${issue.type} ${issue.slug === 'tier-2-3-vocabulary' ? 'current-priority' : 'inactive-priority'}`);
-      g.setAttribute('tabindex', '0');
+      const enabled = issue.slug === 'tier-2-3-vocabulary';
+      g.setAttribute('class', `issue-node ${issue.type} ${enabled ? 'current-priority' : 'inactive-priority'}`);
       g.setAttribute('role', 'link');
-      g.setAttribute('aria-label', issue.title);
-      g.addEventListener('click', () => location.href = `issues/${issue.slug}.html`);
-      g.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') location.href = `issues/${issue.slug}.html`;
-      });
+      g.setAttribute('aria-label', enabled ? issue.title : issue.title + ' (not yet available)');
+      if (enabled) {
+        g.setAttribute('tabindex', '0');
+        g.addEventListener('click', () => location.href = `issues/${issue.slug}.html`);
+        g.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            location.href = `issues/${issue.slug}.html`;
+          }
+        });
+      } else {
+        g.setAttribute('aria-disabled', 'true');
+        g.setAttribute('tabindex', '-1');
+      }
 
       const width = Math.max(124, issue.title.length * 8 + 24);
       const labelY = issue.y + 13;
