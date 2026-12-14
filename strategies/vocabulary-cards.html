@@ -27,6 +27,7 @@
 .vocab-copy{border:1px solid #cbd8ce;border-radius:8px;background:#edf3ee;color:#285c3c;padding:9px 13px;font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:600px){.vocab-ai-header,.vocab-ai-content{padding:14px}.vocab-ai-header h2{font-size:1.1rem}}
 
+.vocab-example-trigger{width:100%;font:inherit;text-align:left;cursor:pointer}.vocab-example-trigger:focus-visible{outline:3px solid #f1c232;outline-offset:2px}.vocab-example-dialog{width:min(1000px,94vw)}.vocab-example-figure{margin:0 0 22px}.vocab-example-figure:last-child{margin-bottom:0}.vocab-example-figure img{display:block;width:100%;height:auto;border:1px solid #e0e7e2;border-radius:12px}.vocab-example-figure figcaption{text-align:center;color:#52675f;font-size:13px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -73,7 +74,7 @@
 <h2>Teaching Video</h2>
 <iframe src="https://drive.google.com/file/d/1zdZPDDXZqpDajy1VGjXM9v0ekRO3XYe6/preview" title="Vocabulary Cards teaching video" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;height:auto;box-sizing:border-box;border:2px solid #0f5b46;border-radius:20px;margin:18px 0 28px"></iframe>
 <h2>Checking for Impact</h2><ul class="impact-list"><li><strong>Compare student work:</strong> Review short responses before and after card use. Ensure that students have utilised the vocabulary substitutions on the flashcards specified for the activity.</li><li><strong>Use a one-minute exit ticket:</strong> Provide a familiar Tier 1 sentence from the lesson (for example, “The data shows a big difference”). Students select and justify a more precise alternative.</li><li><strong>Check independent transfer:</strong> In later tasks and examinations, check whether students select appropriate vocabulary without the cards or explicit prompts.</li></ul>
-</article><aside class="issue-side"><div class="sidebar-divider"></div><h2>Across the Curriculum</h2><div class="strategy-list across-curriculum-list sidebar-curriculum-list"><div class="strategy-card"><h3>English</h3></div><div class="strategy-card"><h3>HSIE</h3></div><div class="strategy-card"><h3>Mathematics</h3></div><div class="strategy-card"><h3>Science</h3></div><div class="strategy-card"><h3>Religious Education</h3></div><div class="strategy-card"><h3>Technologies</h3></div><div class="strategy-card"><h3>CAPA</h3></div><div class="strategy-card"><h3>HMS</h3></div></div>
+</article><aside class="issue-side"><div class="sidebar-divider"></div><h2>Across the Curriculum</h2><div class="strategy-list across-curriculum-list sidebar-curriculum-list"><button type="button" class="strategy-card vocab-example-trigger" data-vocab-example="geo" aria-haspopup="dialog"><h3>Year 10 Geography</h3></button><button type="button" class="strategy-card vocab-example-trigger" data-vocab-example="eco" aria-haspopup="dialog"><h3>Year 11 Economics</h3></button></div>
 <div class="sidebar-divider"></div><h2>Ready-to-Use Resources</h2>
 <button type="button" class="resource-link vocab-ai-trigger" id="open-strategy-template" aria-haspopup="dialog">Strategy Canvas Template ↗</button>
 <a class="resource-link" href="https://canvas.parra.catholic.edu.au/courses/34760/pages/vocabulary-cards-template" target="_blank" rel="noopener noreferrer">Canvas Vocabulary Card Template ↗</a>
@@ -160,6 +161,31 @@ Present a table with the rank, word or phrase, tier, student-friendly definition
   modal.querySelector('.vocab-ai-close').addEventListener('click',()=>modal.close());
   modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
   modal.addEventListener('close',()=>trigger.focus());
+})();
+</script>
+<dialog class="vocab-ai-dialog vocab-example-dialog" id="vocab-example-geo" aria-labelledby="vocab-example-title-geo">
+  <div class="vocab-ai-header"><h2 id="vocab-example-title-geo">Year 10 Geography: Vocabulary Cards</h2><button type="button" class="vocab-ai-close" aria-label="Close classroom example">Close ×</button></div>
+  <div class="vocab-ai-content">
+    <figure class="vocab-example-figure"><img src="../images/10GEO-Cards.png" alt="Year 10 Geography vocabulary cards" loading="lazy"><figcaption>Vocabulary cards</figcaption></figure>
+    <figure class="vocab-example-figure"><img src="../images/10GEO-Activity.png" alt="Year 10 Geography classroom activity using vocabulary cards" loading="lazy"><figcaption>Classroom activity</figcaption></figure>
+  </div>
+</dialog>
+<dialog class="vocab-ai-dialog vocab-example-dialog" id="vocab-example-eco" aria-labelledby="vocab-example-title-eco">
+  <div class="vocab-ai-header"><h2 id="vocab-example-title-eco">Year 11 Economics: Vocabulary Cards</h2><button type="button" class="vocab-ai-close" aria-label="Close classroom example">Close ×</button></div>
+  <div class="vocab-ai-content">
+    <figure class="vocab-example-figure"><img src="../images/11ECO-Cards.png" alt="Year 11 Economics vocabulary cards" loading="lazy"><figcaption>Vocabulary cards</figcaption></figure>
+    <figure class="vocab-example-figure"><img src="../images/11ECO-Activity.png" alt="Year 11 Economics classroom activity using vocabulary cards" loading="lazy"><figcaption>Classroom activity</figcaption></figure>
+  </div>
+</dialog>
+<script>
+(() => {
+  document.querySelectorAll('[data-vocab-example]').forEach(trigger => {
+    const dialog = document.getElementById('vocab-example-' + trigger.dataset.vocabExample);
+    trigger.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('.vocab-ai-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => trigger.focus());
+  });
 })();
 </script>
 </body>
